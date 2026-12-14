@@ -55,6 +55,7 @@ def _main():
               args.password, verify_cert=False)
     if args.version:
         NB_ITEM_PROPERTIES_RUNTIME_STAMP_ADVANCED["notebookRuntimeVersion"] = args.version
+        NB_ITEM_PROPERTIES_RUNTIME_STAMP_ADVANCED_GPU["notebookRuntimeVersion"] = args.version
         NB_ITEM_PROPERTIES_RUNTIME_STAMP_STANDARD["notebookRuntimeVersion"] = args.version
     else:
         _get_current_runtime(gis)
@@ -119,6 +120,7 @@ def _get_current_runtime(gis):
     rest_info = requests.get(f"{rest}/info?f=json", timeout=5, verify=False)
     version = rest_info.json()["currentRuntimeVersion"]
     NB_ITEM_PROPERTIES_RUNTIME_STAMP_ADVANCED["notebookRuntimeVersion"] = version
+    NB_ITEM_PROPERTIES_RUNTIME_STAMP_ADVANCED_GPU["notebookRuntimeVersion"] = version
     NB_ITEM_PROPERTIES_RUNTIME_STAMP_STANDARD["notebookRuntimeVersion"] = version
     return version
 
